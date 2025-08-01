@@ -1,0 +1,39 @@
+body{
+    font-family: sans-serif;
+    background-image: url("Background.jpeg");
+    image-rendering: smooth;
+}
+
+img {
+    height: 25%;
+    image-rendering: auto;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+span {
+    color: red;
+    font-weight: bold;
+}
+
+a:hover {
+    color: green;
+}
+
+.quote {
+    font-style: italic;
+    border-left: 4px;
+    margin-left: 20px;
+    padding-left: 10px;
+}
+
+image {
+    height: 25%;
+    image-rendering: auto;
+    
+}
+
+
+

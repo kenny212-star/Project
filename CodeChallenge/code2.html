@@ -1,0 +1,33 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <?php
+$restaurants = array(
+    array("name" =>
+    "Fogo de Chão", "avg_cost" => 40.50), array("name" => "Aviva by Kameel",
+    "avg_cost" => 18.00), array("name" => "Bone's Restaurant", "avg_cost" =>
+    65.00), array("name" => "Umi Sushi Buckhead", "avg_cost" => 40.50),
+    array("name" => "Fandangles", "avg_cost" => 30.00), array("name" => "Capital
+    Grille", "avg_cost" => 60.50), array("name" => "Canoe", "avg_cost" =>
+    35.50), array("name" => "One Flew South", "avg_cost" => 21.00), array("name"
+    => "Fox Bros. BBQ", "avg_cost" => 15.05), array("name" => "South City
+    Kitchen Midtown", "avg_cost" => 29.00) ); // Function to compare restaurants
+    by price function sortByPrice($a, $b) { return $a["avg_cost"] -
+    $b["avg_cost"]; } // Function to compare restaurants alphabetically by name
+    function sortByName($a, $b) { return strcmp($a["name"], $b["name"]); } //
+    Display all restaurants' names and average costs echo "Unsorted List:\n";
+    foreach ($restaurants as $restaurant) { echo $restaurant["name"] . " -
+    Average Cost $" . number_format($restaurant["avg_cost"], 2) . "\n"; } //
+    Sort by price usort($restaurants, 'sortByPrice'); echo "\nSorted by
+    Price:\n"; foreach ($restaurants as $restaurant) { echo $restaurant["name"]
+    . " - Average Cost $" . number_format($restaurant["avg_cost"], 2) . "\n"; }
+    // Sort alphabetically by name usort($restaurants, 'sortByName'); echo
+    "\nSorted by Name:\n"; foreach ($restaurants as $restaurant) { echo
+    $restaurant["name"] . " - Average Cost $" .
+    number_format($restaurant["avg_cost"], 2) . "\n"; } ?>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+header {
+    text-align: center;
+}
+
+main {
+    width: 70%;
+    align-items: center;
+    display: flex;
+    margin: auto;
+}
+
+aside {
+    flex-basis: 33%;
+}
+
+.right {
+    flex-basis: 67%;
+}
+
+img {
+    width: 200px;
+    float: right;
+}
+
+.moveDown {
+    clear: both;
+}
+
+.sameclass {
+    padding: 2em;
+    margin: 2em;
+    border: 4px dashed red;
+    height: 400px;
+}
+
+.bottom {
+    position: fixed;
+    bottom: 5px;
+}
+

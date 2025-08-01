@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="form.css" />
+    <title>Job Application Form</title>
+  </head>
+  <body>
+    <h1 class="">Job Application Form</h1>
+    <br />
+    <form action="submit_application.php" method="post">
+      <label for="position">Position Applied For:</label>
+      <input type="text" id="position" name="position" />
+
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="gender">Gender:</label>
+      <br />
+      <label for="male">Male</label> <br />
+      <input type="radio" id="male" name="gender" value="Male" />
+      <label for="female">Female</label>
+      <input type="radio" id="female" name="gender" value="Female" /> <br />
+
+      <label for="nationality">Nationality:</label>
+      <input type="text" id="nationality" name="nationality" />
+
+      <label for="dob">Date of Birth:</label>
+      <input type="date" id="dob" name="dob" placeholder="mm/dd/yyyy" />
+
+      <label for="address">Address:</label>
+      <textarea id="address" name="address" rows="4" required></textarea>
+
+      <label for="telephone">Telephone Number:</label>
+      <input type="tel" id="telephone" name="telephone" required />
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required />
+
+      <h2>
+        <label for="edu-qual">Educational History and Qualifications:</label>
+      </h2>
+      <textarea id="edu-qual" name="edu-qual" rows="4" required></textarea>
+
+      <h2>
+        <label for="work-exp">Work Experience/Employment/Training:</label>
+      </h2>
+      <label for="exp-years">Years of Experience:</label>
+      <input
+        type="range"
+        id="exp-years"
+        name="exp-years"
+        min="0"
+        max="20"
+        step="1"
+        value="0"
+      />
+      <output for="exp-years" class="slider-value">0 years</output> <br />
+
+      <label for="personal-statement">Personal Statement:</label>
+      <textarea
+        id="personal-statement"
+        name="personal-statement"
+        rows="4"
+      ></textarea>
+
+      <h2><label for="ref-name">Referees:</label></h2>
+      <label for="name">Name:</label>
+      <input type="text" id="ref-name" name="ref-name" required />
+
+      <label for="ref-occupation">Occupation:</label>
+      <input type="text" id="ref-occupation" name="ref-occupation" required />
+
+      <label for="ref-relationship">Relationship:</label> <br />
+
+      <select id="ref-relationship" name="ref-relationship">
+        <option value="Friend">Friend</option>
+        <option value="Family">Family</option>
+        <option value="Colleague">Colleague</option>
+        <option value="Supervisor">Supervisor</option>
+        <option value="Other">Other</option>
+      </select>
+      <br />
+
+      <label for="ref-address">Address:</label>
+      <input type="add" id="ref-adress" name="ref-address" required />
+
+      <label for="ref-telephone">Telephone:</label>
+      <input type="tel" id="ref-telephone" name="ref-telephone" required />
+
+      <label for="vegetarian">Vegetarian:</label>
+      <input type="checkbox" id="yes-veg" name="vegetarian-yes" value="Yes" />
+      <label for="yes-veg">Yes</label>
+      <input type="checkbox" id="no-veg" name="vegetarian-no" value="No" />
+      <label for="no-veg">No</label>
+      <br />
+
+      <label for="fruits"
+        >Select Fruits (Hold Ctrl/Command to select multiple):</label
+      >
+      <br />
+      <select id="fruits" name="fruits[]" multiple>
+        <option value="Apple">Apple</option>
+        <option value="Banana">Banana</option>
+        <option value="Cherry">Cherry</option>
+        <option value="Orange">Orange</option>
+        <option value="Strawberry">Strawberry</option>
+      </select>
+
+      <div class="btn-container">
+        <button type="submit" class="btn-submit">Submit</button>
+        <input type="reset" class="btn-reset" value="Clear to Reset" />
+      </div>
+    </form>
+  </body>
+</html>

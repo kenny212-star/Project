@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h2>An ordered HTML list</h2>
+
+    <ol>
+      <li>Coffee</li>
+      <li>
+        Tea
+        <ul>
+          <li>Coffee</li>
+          <li>Tea</li>
+          <li>Milk</li>
+        </ul>
+      </li>
+      <li>Milk</li>
+      <li>h2o</li>
+    </ol>
+  </body>
+</html>
+
+<?php
+// Example PHP script to handle login - this is a placeholder and not secure.
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = $_POST['username'];
+    $password = $_POST['password']; // In a real application, you'd hash and verify this password.
+    $remember_me = isset($_POST['remember']);
+
+    // Here you'd normally query the database to verify the username and password.
+    // This is just a placeholder output to demonstrate the process.
+    if ($username === true && $password === true ) { // Replace with your actual validation
+        if ($remember_me) {
+            setcookie('username', $username, time() + (86400 * 30)); // 86400 = 1 day
+        }
+        echo 'Login successful';
+        // Redirect to a protected page
+        // header('Location: protected-page.php');
+    } else {
+        echo 'Login failed';
+    }
+}
+?>

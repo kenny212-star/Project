@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payroll Report</title>
+  </head>
+  <body>
+    <h1>Payroll Report</h1>
+    <script>
+      var employees = [];
+      var totalPay = 0;
+      var employeeCount = 0;
+
+      // function to calculate pay based on hours worked
+      function calculatePay(hours) {
+        var hourlyRate = 15;
+        var maxRegularHours = 40;
+        var overtimeRate = 1.5 * hourlyRate;
+
+        if (hours <= maxRegularHours) {
+          return hours * hourlyRate;
+        } else {
+          return (
+            maxRegularHours * hourlyRate +
+            (hours - maxRegularHours) * overtimeRate
+          );
+        }
+      }
+
+      // prompt the user for employee hours until -1 is entered
+      while (true) {
+        var hoursWorked = parseInt(
+          prompt(
+            "Enter hours worked for Employee " +
+              (employeeCount + 1) +
+              " (or -1 to finish):"
+          )
+        );
+
+        // check if the input is -1 to exit the loop
+        if (hoursWorked === -1) {
+          break;
+        } else if (isNaN(hoursWorked)) {
+          alert("Please enter a valid number for hours worked.");
+          continue;
+        }
+
+        if (hoursWorked === -1) {
+          break;
+        } else if (isNaN(hoursWorked)) {
+          alert("Error Message! please try using a different method");
+          continue;
+        }
+
+        // calculate employee's pay
+        var pay = calculatePay(hoursWorked);
+        totalPay += pay;
+
+        // store employee data in an array
+        employees.push({
+          index: employeeCount + 1,
+          hours: hoursWorked,
+          pay: pay,
+        });
+
+        employeeCount++;
+      }
+
+      // display the payroll table
+      document.write("<table border='1'>");
+      document.write(
+        "<tr><th>Employee</th><th>Hours worked</th><th>Pay</th></tr>"
+      );
+
+      for (var i = 0; i < employees.length; i++) {
+        document.write("<tr>");
+        document.write("<td>" + employees[i].index + "</td>");
+        document.write("<td>" + employees[i].hours + "</td>");
+        document.write("<td>$" + employees[i].pay.toFixed(2) + "</td>");
+        document.write("</tr>");
+      }
+
+      document.write("</table>");
+
+      // display the total pay
+      document.write("<p>Total pay: $" + totalPay.toFixed(2) + "</p>");
+    </script>
+  </body>
+</html>
